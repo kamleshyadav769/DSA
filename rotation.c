@@ -148,7 +148,7 @@ struct Node*InSucc(struct Node*p){
     return p;
 }
 
-struct Node *RDelete(struct Node *p,int key){
+struct Node *R1Delete(struct Node *p,int key){
     struct Node*q;
     if(p==NULL){
         return NULL;
@@ -162,21 +162,21 @@ if(p->lchild==NULL && p->rchild==NULL ){
 }
 
  if(key<p->data){
-     p->lchild=RDelete(p->lchild,key);
+     p->lchild=R1Delete(p->lchild,key);
  }
  else if(key>p->data) {
-     p->rchild=RDelete(p->rchild,key);
+     p->rchild=R1Delete(p->rchild,key);
  } 
  else{
     
     if(NodeHeight(p->lchild)>NodeHeight(p->rchild)){
         q=InPre(p->lchild);
         p->data=q->data;
-         p->lchild=RDelete(p->lchild,q->data); 
+         p->lchild=R1Delete(p->lchild,q->data); 
     }else{
          q=InSucc(p->rchild);
         p->data=q->data;
-         p->rchild=RDelete(p->rchild,q->data); 
+         p->rchild=R1Delete(p->rchild,q->data); 
     }
  } 
 p->height=NodeHeight(p);
@@ -198,6 +198,63 @@ else if(BalanceFactor(p)==-2&&BalanceFactor(p->rchild)<=0){
 else if(BalanceFactor(p)==-2&&BalanceFactor(p->rchild)==1){
      printf("rl apllied \n");
     return RLRotation(p);
+}
+
+ return p;
+}
+
+
+struct Node *R2Delete(struct Node *p,int key){
+    struct Node*q;
+    if(p==NULL){
+        return NULL;
+    }
+if(p->lchild==NULL && p->rchild==NULL ){
+    if(p==root){
+        root=NULL;
+    }
+    free(p);
+    return NULL;
+}
+
+ if(key<p->data){
+     p->lchild=R2Delete(p->lchild,key);
+ }
+ else if(key>p->data) {
+     p->rchild=R2Delete(p->rchild,key);
+ } 
+
+p->height=NodeHeight(p);
+if(BalanceFactor(p)==2&&BalanceFactor(p->lchild)==1){//L1 rotation
+
+     printf("ll apllied\n");
+    return LLRotation(p);
+   
+}
+else if(BalanceFactor(p)==2&&BalanceFactor(p->lchild)==-1){//L-1 rotation
+     printf("lr apllied \n");
+   return LRRotation(p);
+}
+else if(BalanceFactor(p)==2&&BalanceFactor(p->lchild)==0){//L0 rotation
+     printf("ll OR lr any one can apllied \n");
+   return LRRotation(p);//or return LLRotation(p); also
+}
+
+
+
+
+else if(BalanceFactor(p)==-2&&BalanceFactor(p->rchild)==1){//R1 rotation
+     printf("rr apllied \n");
+      return RRRotation(p);
+    
+}
+else if(BalanceFactor(p)==-2&&BalanceFactor(p->rchild)==-1){//R-1 rotation
+     printf("rl apllied \n");
+    return RLRotation(p);
+}
+else if(BalanceFactor(p)==-2&&BalanceFactor(p->rchild)==0){//R0 rotation
+     printf("rl OR rr any one can apllied \n");
+    return RLRotation(p);//or  return RLRotation(p); also
 }
 
  return p;
@@ -268,7 +325,7 @@ if(Search(p,oldkey)==NULL){
     printf("%d is not present in tree\n",oldkey); 
     return p;
 }
-p=RDelete(p,oldkey);
+p=R1Delete(p,oldkey);
 p=RInsert(p,newkey);
 return p;
 }
@@ -289,10 +346,15 @@ int Gcd(int a,int b){
 }
 int main (){
  //ll rotation
-  /*root=RInsert(root,30);
-  RInsert(root,20);
-  RInsert(root,10);
+  root=RInsert(root,30);
+  RInsert(root,40);
+   RInsert(root,10);
   RInsert(root,5);
+  RInsert(root,20);
+  
+  
+  R1Delete(root,40); 
+  /*RInsert(root,5);
   RInsert(root,4);
   RInsert(root,15);
   RInsert(root,25);
@@ -322,7 +384,7 @@ if(t){
 // Update(root,25,35);
 // printf("AFTER UPDATE\n");
 // Inorder(root);
-// PrintTree(root,0);
+ PrintTree(root,0);
 
 /*rr rotation
 root=RInsert(root,30);
@@ -344,7 +406,7 @@ RInsert(root,30);
 RInsert(root,20);
 Inorder(root);*/
 
-printf("%d\n",Gcd(7,9));
+//printf("%d\n",Gcd(7,9));
 
     return 0;
 }
